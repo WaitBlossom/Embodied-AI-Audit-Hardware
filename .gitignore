@@ -3,3 +3,6 @@ relay_route.out
 relay_route.err
 relay_route.pid
 *.log
+
+# 含 WiFi 密码的固件二进制（不入库，需重编译后再上传）
+firmware/s3_esp32_wifi.bin

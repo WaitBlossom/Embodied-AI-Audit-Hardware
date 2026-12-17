@@ -37,10 +37,10 @@
 
 | 项 | 值 |
 |---|---|
-| Windows WLAN | `Cool_Li`（2.4 GHz，密码 `123456li`），IP **10.197.238.59/24** |
+| Windows WLAN | `Cool_Li`（2.4 GHz，密码 `***`），IP **10.197.238.59/24** |
 | WSL2（NAT） | `172.21.226.90`（每次 WSL 重启确认 `hostname -I`） |
 | Windows 防火墙 | 入站 UDP 只放行了 `9999`（含 Hyper-V 规则 `WSL-udp-9999`）；8090 未放行且无管理员权限加规则 |
-| 相机模块 | ESP32 ROS-WiFi 相机；串口配好 `wifi_mode:2, sta_ssid:Cool_Li, sta_pd:123456li, ros2_ip:10.197.238.59, domain_id:20`；当前 sta_ip `10.197.238.131`；话题 `/espRos/esp32camera`，节点 `/espRos/Esp32Node` |
+| 相机模块 | ESP32 ROS-WiFi 相机；串口配好 `wifi_mode:2, sta_ssid:Cool_Li, sta_pd:***, ros2_ip:10.197.238.59, domain_id:20`；当前 sta_ip `10.197.238.131`；话题 `/espRos/esp32camera`，节点 `/espRos/Esp32Node` |
 | 板子 | WiFi 连 Cool_Li，在 `10.197.238.x`（之前拿到过 `10.197.238.173`）；官方 V2 固件节点名以实际为准 |
 
 链路（全部只走 Windows 放行的 9999）：
@@ -69,7 +69,7 @@ WSL:9999 wsl_udp_demux.py → 42001→127.0.0.1:10001 (相机 agent)
   python D:\ClaudeCode\projects\ProLab\scripts\config_v2_board.py probe COM7
   python D:\ClaudeCode\projects\ProLab\scripts\config_v2_board.py configure COM7
   ```
-  configure 会写入：`WIFI_SSID=Cool_Li`、`WIFI_PASSWD=123456li`、`AGENT_IP=10.197.238.59`、
+  configure 会写入：`WIFI_SSID=Cool_Li`、`WIFI_PASSWD=***`、`AGENT_IP=10.197.238.59`、
   `AGENT_PORT=9999`、`DOMAIN_ID=20`、`ROS_NAMESPACE=""`，回读验证后发 `0x22 CONFIG_DONE`。
 - 官方固件还支持通过板子 UART2 配置相机 WiFi（`CAMERA_WIFI_SSID/PASSWD/AUTO_CONFIG/CONFIG_NOW`）；
   我们的相机已经单独配好，暂不需要动它。

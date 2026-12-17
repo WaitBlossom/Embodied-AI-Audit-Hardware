@@ -208,7 +208,7 @@ def main():
         return
     if mode == 'configure':
         ssid = 'Cool_Li'
-        pwd = '123456li'
+        pwd = '***'
         c.write_string_verified(0x01, ssid)
         c.write_string_verified(0x02, pwd, allow_empty=True)
         c.send_payload(0x03, [10, 197, 238, 59])

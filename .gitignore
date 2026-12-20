@@ -6,3 +6,6 @@ relay_route.pid
 
 # 含 WiFi 密码的固件二进制（不入库，需重编译后再上传）
 firmware/s3_esp32_wifi.bin
+
+# 大体积预编译库备份（本地留存，需要时用 scripts/rebuild_libmicroros.sh 重建）
+backup/libmicroros_*.a

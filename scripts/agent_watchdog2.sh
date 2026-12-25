@@ -10,6 +10,7 @@
 set +u
 AGENT=/home/lr/microros_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent
 source /opt/ros/humble/setup.bash 2>/dev/null
+source /home/lr/microros_ws/install/setup.bash 2>/dev/null
 export ROS_DOMAIN_ID=20
 LOG=/tmp/agent_watchdog2.log
 

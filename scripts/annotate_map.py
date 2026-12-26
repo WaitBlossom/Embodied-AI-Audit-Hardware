@@ -6,7 +6,8 @@ from PIL import Image, ImageDraw
 
 src = sys.argv[1] if len(sys.argv) > 1 else '/home/lr/ProjectLab/realcar/maps/realcar_map_005.pgm'
 out = sys.argv[2] if len(sys.argv) > 2 else '/mnt/d/ClaudeCode/projects/ProLab/maps/realcar_map_005_annotated.png'
-ox, oy, res = -3.0, -4.85, 0.05
+from map_geometry import map_geometry
+src, ox, oy, res = map_geometry(src)
 im = Image.open(src).convert('L')
 w, h = im.size
 sc = 12  # px per cell -> 0.05m*12 = 0.6 px/mm

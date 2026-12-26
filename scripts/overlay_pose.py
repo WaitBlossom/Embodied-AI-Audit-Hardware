@@ -11,12 +11,10 @@ from sensor_msgs.msg import LaserScan
 
 name = sys.argv[1]
 x, y, yaw_deg = float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
-MAP = sys.argv[5] if len(sys.argv) > 5 else '/home/lr/ProjectLab/realcar/maps/realcar_map_005.pgm'
+from map_geometry import map_geometry
+MAP, OX, OY, RES = map_geometry(sys.argv[5] if len(sys.argv) > 5 else None)
 OUT = '/mnt/d/ClaudeCode/projects/ProLab/maps/ov_%s.png' % name
-# 地图元数据（0.03 原图 / 0.05 图相同 origin=-3,-4.85）
-OX, OY = -3.0, -4.85
 a = np.array(Image.open(MAP))
-RES = 0.05 if '005' in MAP else 0.03
 
 rclpy.init()
 node = rclpy.create_node('ov')

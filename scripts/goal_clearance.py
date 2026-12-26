@@ -6,8 +6,9 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt
 
-MAP = '/home/lr/ProjectLab/realcar/maps/realcar_map_200.pgm'
-OX, OY, RES = -0.665, -2.990, 0.05
+import math
+from map_geometry import map_geometry
+MAP, OX, OY, RES = map_geometry()
 a = np.array(Image.open(MAP))
 h, w = a.shape
 occ = a < 100
@@ -16,13 +17,14 @@ dist = distance_transform_edt(~occ) * RES
 args = sys.argv[1:]
 for k in range(0, len(args), 2):
     x, y = float(args[k]), float(args[k + 1])
-    col = int((x - OX) / RES)
-    row = h - 1 - int((y - OY) / RES)
-    inb = 0 <= col < w and 0 <= row < h
+    col = math.floor(round((x - OX) / RES, 10))
+    row = h - 1 - math.floor(round((y - OY) / RES, 10))
+    inb = (OX <= x < OX + w * RES and OY <= y < OY + h * RES
+           and 0 <= col < w and 0 <= row < h)
     if inb:
         v = a[row, col]
         kind = 'occupied' if v < 100 else ('free' if v >= 245 else 'unknown')
         d = dist[row, col]
     else:
-        kind, d = 'OUT', 9.0
+        kind, d = 'OUT', float('nan')
     print('point (%.3f, %.3f): cell=(%d,%d) %s clearance=%.2f m' % (x, y, col, row, kind, d))

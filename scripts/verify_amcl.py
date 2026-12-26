@@ -11,9 +11,9 @@ from rclpy.duration import Duration
 from sensor_msgs.msg import LaserScan
 import tf2_ros
 
-MAP = '/home/lr/ProjectLab/realcar/maps/realcar_map_005.pgm'
+from map_geometry import map_geometry
+MAP, OX, OY, RES = map_geometry()
 OUT = '/mnt/d/ClaudeCode/projects/ProLab/maps/amcl_check.png'
-OX, OY, RES = -3.0, -4.85, 0.05
 
 
 def quat_yaw(q):
@@ -24,10 +24,14 @@ class P(Node):
     def __init__(self):
         super().__init__('verify_amcl')
         from geometry_msgs.msg import PoseWithCovarianceStamped
+        from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
         self.scan = None
         self.pose = None
         self.create_subscription(LaserScan, '/scan_ros', self.cb, 10)
-        self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self.pcb, 10)
+        # amcl_pose 是 TRANSIENT_LOCAL（latched）：静止时 AMCL 不更新，必须用 transient_local 订阅拿最后一条
+        qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                         durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self.pcb, qos)
 
     def cb(self, m):
         self.scan = m
@@ -67,7 +71,13 @@ def main():
         ang = s.angle_min + i * s.angle_increment
         x, y = r * math.cos(ang), r * math.sin(ang)
         P2.append((tx + c * x - sn * y, ty + sn * x + c * y))
-    P2 = np.array(P2)
+    total = len(P2)
+    P2 = np.array([(x, y) for x, y in P2
+                   if OX <= x < OX + w * RES and OY <= y < OY + h * RES])
+    print('map:', MAP, 'in bounds:', len(P2), '/', total)
+    if not len(P2):
+        print('No scan endpoints inside map')
+        return
     d, _ = tree.query(P2, k=1)
     print('laser pose in map: x=%.3f y=%.3f yaw=%.1f' % (tx, ty, math.degrees(yaw)))
     print('scan points=%d  NN to map-occupied: median=%.1f cm  p90=%.1f cm  inlier(<10cm)=%.0f%%' % (

@@ -9,3 +9,8 @@ firmware/s3_esp32_wifi.bin
 
 # 大体积预编译库备份（本地留存，需要时用 scripts/rebuild_libmicroros.sh 重建）
 backup/libmicroros_*.a
+
+# 2026-12-26 新增：运行时日志、整片 flash 备份(1.5MB/份，本地留档)、给组员的更新包
+logs/
+evidence/board_flash_app_*.bin
+ProjectLab-*.zip
